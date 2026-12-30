@@ -10,12 +10,21 @@ namespace Nox{
             return false;
         }
 
-        file << "executable_name = "    << executable_name                      << "\n";
-        file << "source_directory = "   << source_directory.filename().string() << "\n";
-        file << "build_directory = "    << build_directory.filename().string()  << "\n";
-        file << "compiler = "           << compiler                             << "\n";
-        file << "compiler_version = "   << compiler_version                     << "\n";
-        file << "cpp_version = "        << cpp_version                          << "\n";
+        file << "[config]\n";
+        file << "auto = true\n\n";
+        
+        file << "[build]\n";
+        file << "name = " << executable_name << "\n";
+        file << "type = \"executable\" # executable - static lib - dynamic lib";
+        file << "directory = " << build_directory.filename().string()  << "\n\n";
+        
+        file << "[compiler]\n";
+        file << "compiler = " << compiler << "\n";
+        file << "version = " << compiler_version;
+        file << "cpp_version = " << cpp_version << "\n\n";
+
+        file << "[source]\n";
+        file << "directory = " << source_directory.filename().string() << "\n\n";
 
         return file.good();
     }
